@@ -1,0 +1,4 @@
+[11/30, 15:45] Akshay Shetty: docker exec -it hrms_postgres psql -U postgres -d postgres -P pager=off -c "SELECT count(*) FROM information_schema.tables WHERE table_schema='public';"
+docker exec -it hrms_postgres psql -U postgres -d postgres -P pager=off -c "SELECT table_name FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('platform_users','users','platform_modules','tenants');"
+[11/30, 15:46] Akshay Shetty: docker ps --format "table {{.Names}}\t{{.Image}}"
+[11/30, 15:46] Akshay Shetty: docker exec -it <auth> sh -c "grep -i -E 'migrat|seed|typeorm' package.json; ls dist | head -30; find dist -iname '*migration*' | head"
